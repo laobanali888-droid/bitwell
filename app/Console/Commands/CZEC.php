@@ -1,0 +1,144 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Http\Traits\Job;
+use App\Models\Recharge;
+use App\Models\User;
+use App\Models\UserWallet;
+use App\Models\WalletInfo;
+use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
+
+class CZEC extends Command
+{
+    use Job;
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'czec';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'ec充值';
+
+    /**
+     * Create a new command instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    public function handle()
+    {
+        $s = 0;
+        $max = 10;
+        while (true) {
+            $date = date("Y-m-d H:i:s",time());
+            // 计算 3 天前的时间
+            $threeDaysAgo = Carbon::now()->subDays(3);
+            echo "开始执行任务 {$date} --$s\n";
+            $user = User::query()->where('last_login_time', '>=', $threeDaysAgo)->orderBy("last_login_time", "desc")->get()->toArray();
+            foreach ($user as $v) {
+                try {
+                    $uid = $v["user_id"];
+                    $walletinfo = WalletInfo::query()->where(['uid' => $uid])->first();
+                    if (!blank($walletinfo)) {
+                        $address = $walletinfo->address;
+                        $url = 'http://www.epicscan.co/api/v2/addresses/' . $address . '/transactions?filter=to';
+                        $result = $this->curl_dr($url);
+                        if (isset($result['items'])) {
+                            $info = $result['items'];
+                            if (!empty($info)) {
+                                foreach ($info as $item) {
+
+                                    if (strtolower($item['to']['hash']) == strtolower($address)) {
+
+                                        $same = Recharge::where('txid', $item['hash'])->first();
+                                        if (!$same) {
+
+                                            $amount = $item['value'];
+                                            $amount = $amount / 1000000000000000000;
+                                            if ($amount >= 1) {
+                                                echo 'address:' . $address . '++++ECnum:' . $amount . "\n";
+                                                $resultqs = Recharge::query()->create([
+                                                    'user_id'   => $uid,
+                                                    'username'  => $v['username'],
+                                                    'coin_id'   => 1091,
+                                                    'coin_name' => 'EC',
+                                                    'datetime'  => time(),
+                                                    'address'   => $address,
+                                                    'amount'    => $amount,
+                                                ]);
+                                                $rechargeid = $resultqs->id;
+
+                                                $recharge = Recharge::query()->find($rechargeid);
+                                                if ($recharge['status'] == 0) {
+                                                    $recharge->update([
+                                                        'status'     => 1,
+                                                        'check_time' => time(),
+                                                        'remark'     => $item['hash'],
+                                                        'txid'       => $item['hash'],
+                                                        'amount'     => $amount
+                                                    ]);
+
+                                                    $user = User::query()->find($uid);
+                                                    $wallet = UserWallet::query()->where([
+                                                        'user_id' => $user['user_id'],
+                                                        'coin_id' => $recharge['coin_id']
+                                                    ])->first();
+
+                                                    $user->update_wallet_and_log($wallet['coin_id'], 'usable_balance', $amount, UserWallet::asset_account, 'recharge');
+
+
+                                                    $mm['uid'] = $uid;
+                                                    $mm['running_time'] = 1;
+                                                    $mm['type'] = 5;
+                                                    $mm['rechargeid'] = $rechargeid;
+                                                    $this->Ruzhang($mm);
+                                                }
+
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } catch (\Exception $e) {
+                    info($e);
+                }
+            }
+            $s++;
+            if ($s>=$max){
+                echo "跳出 $s\n";
+                break;
+            }
+            sleep(10);
+        }
+
+    }
+
+    function curl_dr($url){
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_0);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 2);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
+        curl_setopt($ch, CURLOPT_HEADER, FALSE);
+        $res = curl_exec($ch);
+        curl_close($ch);
+        //var_dump($res);
+        $res_decode = json_decode($res,true);
+        return $res_decode;
+    }
+
+}

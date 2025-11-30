@@ -1,0 +1,92 @@
+root        1026  0.0  0.0  85072  7268 ?        Ss   01:30   0:01 php-fpm: master process (/www/server/php/74/etc/php-fpm.conf)
+www         1031  0.0  0.0  85596 12404 ?        S    01:30   0:00 php-fpm: pool www
+www         1033  0.0  0.0  85596 12404 ?        S    01:30   0:00 php-fpm: pool www
+www         1034  0.0  0.0  85600 12276 ?        S    01:30   0:00 php-fpm: pool www
+www         1035  0.0  0.0  85600 12276 ?        S    01:30   0:00 php-fpm: pool www
+www         1037  0.0  0.0  85600 12276 ?        S    01:30   0:00 php-fpm: pool www
+www         1040  0.0  0.0  85600 12404 ?        S    01:30   0:00 php-fpm: pool www
+www         1041  0.0  0.0  85600 12276 ?        S    01:30   0:00 php-fpm: pool www
+www         1042  0.0  0.0  85600 12276 ?        S    01:30   0:00 php-fpm: pool www
+www         1043  0.0  0.0  85600 12276 ?        S    01:30   0:00 php-fpm: pool www
+www         1044  0.0  0.0  85600 12404 ?        S    01:30   0:00 php-fpm: pool www
+www         1047  0.0  0.0  85600 12404 ?        S    01:30   0:00 php-fpm: pool www
+www         1050  0.0  0.0  85600 12276 ?        S    01:30   0:00 php-fpm: pool www
+www         1051  0.0  0.0  85600 12404 ?        S    01:30   0:00 php-fpm: pool www
+www         1052  0.0  0.0  85600 12404 ?        S    01:30   0:00 php-fpm: pool www
+www         1053  0.0  0.0  85600 12276 ?        S    01:30   0:00 php-fpm: pool www
+www         1056  0.0  0.0  85600 12404 ?        S    01:30   0:00 php-fpm: pool www
+www         1058  0.0  0.0  85600 12404 ?        S    01:30   0:00 php-fpm: pool www
+www         1059  0.0  0.0  85600 12532 ?        S    01:30   0:00 php-fpm: pool www
+www         1061  0.0  0.0  85604 12404 ?        S    01:30   0:00 php-fpm: pool www
+www         1062  0.0  0.0  85604 12404 ?        S    01:30   0:00 php-fpm: pool www
+root        1067  0.0  0.0 118328  9012 ?        Ss   01:30   0:01 php-fpm: master process (/www/server/php/73/etc/php-fpm.conf)
+www         1086  0.0  0.1 141312 42588 ?        S    01:30   0:25 php-fpm: pool www
+www         1093  0.0  0.1 143472 42884 ?        S    01:30   0:25 php-fpm: pool www
+www         1105  0.0  0.1 141340 42560 ?        S    01:30   0:24 php-fpm: pool www
+root        1784  0.0  0.1 109804 50964 ?        S    01:30   0:28 /www/server/php/74/bin/php artisan queue:listen --queue=ec2usdt
+root        1785  0.0  0.1 145244 56140 ?        S    01:30   0:05 php artisan queue:work redis --queue=UdunDeposit
+root        1786  0.0  0.1 145244 56336 ?        S    01:30   0:02 php artisan BdealRobot
+root        1789  0.0  0.1 145244 57152 ?        S    01:30   0:01 php artisan contractDealRobot
+root        1794  0.8  0.1 145244 56904 ?        S    01:30   5:53 php artisan flatPosition
+root        1795  0.0  0.1 145244 55824 ?        S    01:30   0:05 php artisan queue:work redis --queue=handleContractEntrust
+root        1796  0.0  0.1 145244 55740 ?        S    01:30   0:05 php artisan queue:work redis --queue=handleEntrust
+root        1797  0.0  0.1 141724 53120 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/exchange/depth.php
+root        1798  0.0  0.1 141724 53312 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/exchange/trade.php
+root        1799  0.0  0.1 141724 52632 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/exchange/market.php
+root        1800  0.0  0.1 145244 56140 ?        S    01:30   0:05 php artisan queue:work redis --queue=HandleFlatPosition
+root        1801  0.0  0.1 141724 53488 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/exchange/kline_1min.php
+root        1802  0.0  0.1 141724 53528 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/exchange/kline_5min.php
+root        1803  0.0  0.1 141724 53112 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/exchange/kline_15min.php
+root        1804  0.0  0.1 141724 53488 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/exchange/kline_30min.php
+root        1805  0.0  0.1 141724 53488 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/exchange/kline_60min.php
+root        1806  0.0  0.1 141724 53100 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/exchange/kline_1day.php
+root        1807  0.0  0.1 141724 52796 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/exchange/kline_1week.php
+root        1808  0.0  0.1 141724 53500 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/exchange/kline_1mon.php
+root        1810  0.0  0.1 145244 57444 ?        S    01:30   0:04 php artisan option:delivery
+root        1811  0.0  0.1 145244 55580 ?        S    01:30   0:23 php artisan queue:listen --queue=RuZhang
+root        1812  0.0  0.1 145244 56928 ?        S    01:30   0:03 php artisan SdealRobot
+root        1819  0.0  0.1 147292 58972 ?        S    01:30   0:41 php artisan queue:work redis --queue=triggerStrategy
+root        1821  0.0  0.1 145244 55568 ?        S    01:30   0:23 php artisan queue:listen --queue default
+root        1822  0.0  0.1 141724 52940 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/swap/swap_depth.php
+root        1823  0.0  0.1 141724 53700 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/swap/swap_trade.php
+root        1824  0.0  0.1 141724 53248 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/swap/swap_market.php
+root        1825  0.0  0.1 141724 53312 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/swap/swap_kline_1min.php
+root        1826  0.0  0.1 141724 53004 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/swap/swap_kline_5min.php
+root        1827  0.0  0.1 141724 53440 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/swap/swap_kline_15min.php
+root        1828  0.0  0.1 141724 53256 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/swap/swap_kline_30min.php
+root        1829  0.0  0.1 141724 53300 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/swap/swap_kline_60min.php
+root        1830  0.0  0.1 141724 53548 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/swap/swap_kline_4hour.php
+root        1831  0.0  0.1 141724 52996 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/swap/swap_kline_1day.php
+root        1832  0.0  0.1 141724 52840 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/swap/swap_kline_1week.php
+root        1833  0.0  0.1 141724 53356 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/public/swap/swap_kline_1mon.php
+root        2562  0.0  0.1 145244 38128 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/artisan
+root        2593  0.0  0.1 145244 37828 ?        S    01:30   0:00 WorkerMan: master process  start_file=/www/wwwroot/phpj.com/artisan
+www         5527  0.0  0.1 139380 40388 ?        S    01:36   0:24 php-fpm: pool www
+www       135721  0.0  0.0 126956 26764 ?        S    06:17   0:16 php-fpm: pool www
+www       144412  0.0  0.1 141436 42440 ?        S    06:36   0:16 php-fpm: pool www
+www       144479  0.0  0.1 139216 39136 ?        S    06:36   0:16 php-fpm: pool www
+www       146884  0.0  0.1 139092 39592 ?        S    06:41   0:15 php-fpm: pool www
+www       147262  0.0  0.1 141276 42500 ?        S    06:42   0:15 php-fpm: pool www
+www       147263  0.0  0.1 140228 42600 ?        S    06:42   0:15 php-fpm: pool www
+www       147535  0.0  0.1 139100 39932 ?        S    06:42   0:15 php-fpm: pool www
+www       148381  0.0  0.1 143348 43464 ?        S    06:44   0:16 php-fpm: pool www
+www       148740  0.0  0.1 139068 39268 ?        S    06:45   0:15 php-fpm: pool www
+www       148806  0.0  0.1 139180 40752 ?        S    06:45   0:15 php-fpm: pool www
+www       192467  0.0  0.1 142288 45172 ?        S    08:18   0:14 php-fpm: pool www
+www       225189  0.0  0.1 140180 42040 ?        S    09:27   0:09 php-fpm: pool www
+www       225370  0.0  0.1 139092 39184 ?        S    09:28   0:08 php-fpm: pool www
+www       225372  0.0  0.1 143196 43736 ?        S    09:28   0:08 php-fpm: pool www
+www       225438  0.0  0.1 143188 44756 ?        S    09:28   0:08 php-fpm: pool www
+www       225439  0.0  0.1 138072 40264 ?        S    09:28   0:08 php-fpm: pool www
+www       225441  0.0  0.1 141148 42148 ?        S    09:28   0:08 php-fpm: pool www
+www       234623  0.0  0.1 141244 42476 ?        S    09:48   0:06 php-fpm: pool www
+www       234903  0.0  0.1 141280 42524 ?        S    09:48   0:06 php-fpm: pool www
+www       234904  0.0  0.1 139120 39616 ?        S    09:48   0:06 php-fpm: pool www
+www       270316  0.0  0.0 128860 28372 ?        S    11:04   0:05 php-fpm: pool www
+www       270387  0.0  0.1 141884 44228 ?        S    11:04   0:05 php-fpm: pool www
+www       270874  0.0  0.1 143324 44128 ?        S    11:05   0:05 php-fpm: pool www
+www       270875  0.0  0.1 139104 39568 ?        S    11:05   0:05 php-fpm: pool www
+root      325408 13.5  0.1 109816 53224 ?        S    13:02   0:00 /www/server/php/74/bin/php artisan queue:work --once --queue=ec2usdt --delay=0 --memory=128 --sleep=3 --tries=1
+root      325415 16.0  0.1 145248 57444 ?        S    13:02   0:00 /www/server/php/73/bin/php artisan queue:work --once --queue=RuZhang --delay=0 --memory=128 --sleep=3 --tries=1
+root      325416 16.0  0.1 145248 57716 ?        S    13:02   0:00 /www/server/php/73/bin/php artisan queue:work --once --queue=default --delay=0 --memory=128 --sleep=3 --tries=1
+root      325430  0.0  0.0   7008  2432 pts/0    S+   13:02   0:00 grep --color=auto php
